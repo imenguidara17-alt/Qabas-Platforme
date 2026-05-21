@@ -1,0 +1,1 @@
+export { WhyChooseUsPage } from "./WhyChooseUsPage";
