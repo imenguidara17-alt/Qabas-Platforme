@@ -1,0 +1,186 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-beige: var(--beige);
+  --color-golden: var(--golden);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: #FFFFFF;
+  --foreground: oklch(0.28 0.045 200);
+
+  --card: #F2F7F8;
+  --card-foreground: oklch(0.28 0.045 200);
+
+  --popover: #F2F7F8;
+  --popover-foreground: oklch(0.28 0.045 200);
+
+  --primary: #10878B;
+  --primary-foreground: #F2F7F8;
+  --primary-dark: #065567;
+
+  --mint: #CFE7E8;
+  --beige: #F7EFD8;
+  --coral: #F26649;
+  --golden: #EFC358;
+
+  --secondary: #F2F7F8;
+  --secondary-foreground: #CFE7E8;
+
+  --muted: #F2F7F8;
+  --muted-foreground: oklch(0.52 0.03 200);
+
+  --accent: oklch(0.93 0.06 90);
+  --accent-foreground: oklch(0.28 0.045 200);
+
+  --destructive: #F9D6CD;
+  --destructive-foreground: #F2F7F8;
+
+  --border: #F2F7F8;
+  --input: oklch(0.91 0.005 250);
+  --ring: oklch(0.585 0.085 195);
+
+  --sidebar: #10878B;
+  --sidebar-foreground: #F2F7F8;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .qabas-shadow {
+    box-shadow: 0 4px 20px -8px oklch(0.45 0.075 200 / 0.15);
+  }
+
+  .qabas-shadow-lg {
+    box-shadow: 0 10px 40px -12px oklch(0.45 0.075 200 / 0.2);
+  }
+
+ /* EYEBROW STYLE = same as Dashboard */
+.eyebrow-style {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  color: #F26649 !important;
+
+  text-transform: none !important;
+}
+
+.eyebrow-style::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background: url("/img/sparke.svg") center/contain no-repeat;
+  flex-shrink: 0;
+}
+.span {
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  line-height: 100% !important;
+  letter-spacing: 0 !important;
+  color: #F26649 !important;
+  text-transform: none !important;
+}
+}
+.QuickAction {
+  @apply flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition-colors duration-200;
+}
+
+/* Mint bg → teal icon */
+.QuickAction.bg-mint svg {
+  color: #10878B;
+}
+
+/* Beige bg → yellow icon */
+.QuickAction.bg-beige svg {
+  color: #EFC358;
+}
+
+/* Red / coral bg → coral icon */
+.QuickAction.bg-red svg,
+.QuickAction.bg-coral svg {
+  color: #F26649;
+}

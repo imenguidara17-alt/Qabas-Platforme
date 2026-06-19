@@ -13,6 +13,7 @@ export interface UserData {
   nationality: string;
   role:        "admin" | "teacher" | "parent" | "student";
   parent:      string | null;
+  avatarUrl?:  string;
   createdAt:   string;
   updatedAt:   string;
 }

@@ -32,6 +32,7 @@ interface AuthContextValue {
   isStudent:       boolean;
   login:           (token: string, user: UserData) => void;
   logout:          () => void;
+  getDashboardRoute: () => string;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -92,11 +93,30 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     localStorage.removeItem(USER_KEY);
   };
 
+  /** Get dashboard route based on user role */
+  const getDashboardRoute = (): string => {
+    if (!user) return "/signin";
+    
+    switch (user.role) {
+      case "admin":
+        return "/dashboard/admin";
+      case "teacher":
+        return "/dashboard/teacher";
+      case "parent":
+        return "/dashboard/parent";
+      case "student":
+        return "/dashboard/student";
+      default:
+        return "/";
+    }
+  };
+
   const value: AuthContextValue = {
     user,
     token,
     login,
     logout,
+    getDashboardRoute,
     loading,
     isAuthenticated: Boolean(token),
     isAdmin:         user?.role === "admin",

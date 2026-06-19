@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Nunito", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 1rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Qabas brand tokens */
+  --color-mint: var(--mint);
+  --color-beige: var(--beige);
+  --color-coral: var(--coral);
+  --color-golden: var(--golden);
+
+  /* Admin brand tokens */
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  --color-red: var(--red);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  /* Design-system brand palette → Tailwind color utilities */
+  --color-primary-gold: var(--primary-gold);
+  --color-primry-ocean: var(--primry-ocean);
+  --color-sand-cream: var(--sand-cream);
+  --color-sandcream: var(--sand-cream);
+  --color-secondary-coral: var(--secondary-coral);
+  --color-secondary-mint: var(--secondary-mint);
+  --color-sky-teal: var(--sky-teal);
+  --color-tealed: var(--tealed);
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: #ffffff;
+  --foreground: oklch(0.28 0.045 200);
+
+  --card: #f2f7f8;
+  --card-foreground: oklch(0.28 0.045 200);
+
+  --popover: #f2f7f8;
+  --popover-foreground: oklch(0.28 0.045 200);
+
+  --primary: #10878b;
+  --primary-foreground: #f2f7f8;
+  --primary-dark: #065567;
+
+  /* Qabas brand */
+  --mint: #cfe7e8;
+  --beige: #f7efd8;
+  --coral: #f26649;
+  --golden: #efc358;
+
+  /* Admin brand */
+  --teal: #10878b;
+  --teal-dark: #0b3c49;
+  --green: #4bbd97;
+  --yellow: #efc358;
+  --red: #f26649;
+
+  --secondary: #f2f7f8;
+  --secondary-foreground: #cfe7e8;
+
+  --muted: #f2f7f8;
+  --muted-foreground: oklch(0.52 0.03 200);
+
+  --accent: oklch(0.93 0.06 90);
+  --accent-foreground: oklch(0.28 0.045 200);
+
+  --destructive: #f9d6cd;
+  --destructive-foreground: #f2f7f8;
+
+  --border: #e8f0f1;
+  --input: oklch(0.91 0.005 250);
+  --ring: oklch(0.585 0.085 195);
+
+  --sidebar: #10878b;
+  --sidebar-foreground: #f2f7f8;
+
+  /* ── Design-system tokens (screens folder) ────────────────── */
+
+  /* Body typography */
+  --body-body-font-family: "Noto Sans Arabic", Helvetica;
+  --body-body-font-size: 14px;
+  --body-body-font-style: normal;
+  --body-body-font-weight: 400;
+  --body-body-letter-spacing: 0px;
+  --body-body-line-height: normal;
+  --body-body-1-font-size: 16px;
+  --body-body-1-font-weight: 400;
+  --body-body-1-line-height: 1.5;
+  --body-body-font-18: 18px;
+
+  /* Display */
+  --display-font-family: "Nunito", Helvetica;
+  --display-font-size: 64px;
+  --display-font-style: normal;
+  --display-font-weight: 900;
+  --display-letter-spacing: 0px;
+  --display-line-height: normal;
+
+  /* Headings */
+  --heading-heading-1-font-family: "Nunito", Helvetica;
+  --heading-heading-1-font-size: 48px;
+  --heading-heading-1-font-style: normal;
+  --heading-heading-1-font-weight: 900;
+  --heading-heading-1-letter-spacing: 0px;
+  --heading-heading-1-line-height: normal;
+
+  --heading-heading-2-font-family: "Nunito", Helvetica;
+  --heading-heading-2-font-size: 36px;
+  --heading-heading-2-font-style: normal;
+  --heading-heading-2-font-weight: 800;
+  --heading-heading-2-letter-spacing: 0.18px;
+  --heading-heading-2-line-height: normal;
+
+  --heading-heading-3-font-family: "Nunito", Helvetica;
+  --heading-heading-3-font-size: 28px;
+  --heading-heading-3-font-style: normal;
+  --heading-heading-3-font-weight: 800;
+  --heading-heading-3-letter-spacing: 0px;
+  --heading-heading-3-line-height: normal;
+
+  --heading-heading-4-font-family: "Nunito", Helvetica;
+  --heading-heading-4-font-size: 22px;
+  --heading-heading-4-font-style: normal;
+  --heading-heading-4-font-weight: 700;
+  --heading-heading-4-letter-spacing: 0px;
+  --heading-heading-4-line-height: normal;
+
+  --heading-heading-5-font-family: "Nunito", Helvetica;
+  --heading-heading-5-font-size: 18px;
+  --heading-heading-5-font-style: normal;
+  --heading-heading-5-font-weight: 700;
+  --heading-heading-5-letter-spacing: 0px;
+  --heading-heading-5-line-height: normal;
+
+  /* Label & nav */
+  --label-font-family: "Noto Sans Arabic", Helvetica;
+  --label-font-size: 14px;
+  --label-font-style: normal;
+  --label-font-weight: 600;
+  --label-letter-spacing: 0px;
+  --label-line-height: normal;
+
+  --nav-font-family: "Nunito", Helvetica;
+  --nav-font-size: 14px;
+  --nav-font-style: normal;
+  --nav-font-weight: 700;
+  --nav-letter-spacing: 0px;
+  --nav-line-height: normal;
+
+  /* Brand palette */
+  --primary-gold: rgba(239, 195, 88, 1);
+  --primry-ocean: rgba(16, 135, 139, 1);
+  --sand-cream: rgba(247, 239, 216, 1);
+  --secondary-coral: rgba(242, 102, 73, 1);
+  --secondary-mint: rgba(75, 189, 151, 1);
+  --sky-teal: rgba(207, 231, 232, 1);
+  --tealed: rgba(11, 60, 73, 1);
+  --d-9d-9d-9: rgba(74, 110, 117, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .qabas-shadow {
+    box-shadow: 0 4px 20px -8px oklch(0.45 0.075 200 / 0.15);
+  }
+
+  .qabas-shadow-lg {
+    box-shadow: 0 10px 40px -12px oklch(0.45 0.075 200 / 0.2);
+  }
+
+  .font-nunito {
+    font-family: "Nunito", sans-serif;
+  }
+}

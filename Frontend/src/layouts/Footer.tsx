@@ -30,32 +30,78 @@ const footerSections = [
   },
   {
     title: "Get Contact",
-    items: ["+216 45 234 789", "conatct.qabas@gmail.com", "Tunisia , bdshjvhk"],
+    items: ["+216 45 234 789", "conatct.qabas@gmail.com", "Tunisia , Tunis"],
   },
 ];
 
-const socialIcons = [{ src: "/group-1.png", alt: "Social media links" }];
+/* ── Inline outline SVG icons (brand icons removed from lucide) ── */
+const FacebookIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const TwitterIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+  </svg>
+);
+
+
+const socialLinks = [
+  { Icon: FacebookIcon,  href: "https://facebook.com",  label: "Facebook"  },
+  { Icon: InstagramIcon, href: "https://instagram.com", label: "Instagram" },
+  { Icon: TwitterIcon,   href: "https://twitter.com",   label: "Twitter"   },
+];
 
 export const Footer = (): JSX.Element => {
   return (
     <footer className="mt-[80.4px] w-full bg-[#065567]">
       <div className="mx-auto flex w-full max-w-[1439px] flex-col px-6 pb-10 pt-[71px] sm:px-10 lg:px-[84px]">
         <div className="flex w-full flex-col gap-12 lg:flex-row lg:justify-between lg:gap-16">
-          <section className="max-w-[306px]">
+
+          {/* Logo + description + socials */}
+          <section className="max-w-[306px] flex-shrink-0">
             <Card className="border-0 bg-transparent shadow-none">
-              <CardContent className="space-y-[33px] p-0">
-                <div className="flex h-[37px] w-48 items-center justify-center bg-white px-2.5 py-2.5">
-                  <div className="[font-family:'Inter',Helvetica] text-center text-sm font-medium leading-[normal] tracking-[0] text-[#065567]">
-                    Logo
-                  </div>
-                </div>
-                <p className="[font-family:'Inter',Helvetica] text-sm font-normal leading-[normal] tracking-[0] text-sky-teal">
+              <CardContent className="space-y-6 p-0">
+                <img
+                  src="/images/logo_blanc_Qabas.svg"
+                  alt="Qabas"
+                  className="h-20 w-auto object-contain -ml-6"
+                />
+                <p className="text-sm font-normal leading-relaxed tracking-[0] text-sky-teal [font-family:'Inter',Helvetica]">
                   Qabas helps children abroad reconnect with Arabic and Quran
                   through fun, structured, and meaningful learning experiences.
                 </p>
+
+                {/* Social icons — rounded squares with subtle white bg */}
+                <div className="flex items-center gap-2.5">
+                  {socialLinks.map(({ Icon, href, label }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-all hover:bg-[#efc358] hover:text-white"
+                    >
+                      <Icon />
+                    </a>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </section>
+
+          {/* Nav columns */}
           <nav
             aria-label="Footer navigation"
             className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[90px]"
@@ -64,34 +110,23 @@ export const Footer = (): JSX.Element => {
               <section key={section.title} className="min-w-0">
                 <Card className="border-0 bg-transparent shadow-none">
                   <CardContent className="p-0">
-                    <h2 className="[font-family:'Inter',Helvetica] text-xl font-semibold leading-[normal] tracking-[0] text-primary-gold whitespace-nowrap">
+                    <h2 className="text-xl font-semibold leading-[normal] tracking-[0] text-primary-gold whitespace-nowrap [font-family:'Inter',Helvetica]">
                       {section.title}
                     </h2>
                     <ul className="mt-[21px] flex flex-col gap-5">
                       {section.items.map((item) => (
-                        <li key={typeof item === 'string' ? item : item.label}>
-                          {typeof item === 'string' ? (
-                            <span className="[font-family:'Inter',Helvetica] text-sm font-normal leading-[normal] tracking-[0] text-sky-teal">
+                        <li key={typeof item === "string" ? item : item.label}>
+                          {typeof item === "string" ? (
+                            <span className="text-sm font-normal leading-[normal] tracking-[0] text-sky-teal [font-family:'Inter',Helvetica]">
                               {item}
                             </span>
                           ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (item.href === "/contact") {
-                                  (window as any).navigate?.("contact");
-                                } else if (item.href === "/about") {
-                                  (window as any).navigate?.("about");
-                                } else if (item.href === "/") {
-                                  (window as any).navigate?.("landing");
-                                } else {
-                                  window.location.href = item.href;
-                                }
-                              }}
-                              className="[font-family:'Inter',Helvetica] h-auto p-0 text-left text-sm font-normal leading-[normal] tracking-[0] text-sky-teal transition-opacity hover:opacity-80 focus:outline-none focus:ring-0"
+                            <a
+                              href={item.href}
+                              className="text-sm font-normal leading-[normal] tracking-[0] text-sky-teal transition-opacity hover:opacity-80 [font-family:'Inter',Helvetica]"
                             >
                               {item.label}
-                            </button>
+                            </a>
                           )}
                         </li>
                       ))}
@@ -102,18 +137,9 @@ export const Footer = (): JSX.Element => {
             ))}
           </nav>
         </div>
-        <div className="mt-6">
-          {socialIcons.map((icon) => (
-            <img
-              key={icon.src}
-              className="h-6 w-[104px]"
-              alt={icon.alt}
-              src={icon.src}
-            />
-          ))}
-        </div>
-        <Separator className="mt-[118px] h-px w-full bg-sky-teal/50" />
-        <div className="mt-5 text-center [font-family:'Inter',Helvetica] text-sm font-normal leading-[normal] tracking-[0] text-sky-teal">
+
+        <Separator className="mt-16 h-px w-full bg-sky-teal/30" />
+        <div className="mt-5 text-center text-sm font-normal leading-[normal] tracking-[0] text-sky-teal [font-family:'Inter',Helvetica]">
           © 2026 Qabas, All rights reserved | Privacy Policy | Terms of Service
         </div>
       </div>

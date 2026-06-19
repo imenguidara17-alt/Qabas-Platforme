@@ -1,4 +1,5 @@
 import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import {
   NavigationMenu,
@@ -17,6 +18,8 @@ const navItems = [
 ];
 
 export const SiteHeaderSection = (): JSX.Element => {
+  const navigate = useNavigate();
+
   return (
     <header className="relative w-full bg-transparent">
       <div className="mx-auto flex min-h-[78px] w-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-8 md:px-12 lg:px-[164px]">
@@ -46,6 +49,7 @@ export const SiteHeaderSection = (): JSX.Element => {
         </NavigationMenu>
         <Button
           type="button"
+          onClick={() => navigate("/signin")}
           className="h-auto rounded-full bg-primary-gold px-[30px] py-[14px] font-['Nunito',Helvetica] text-[17px] font-extrabold leading-[20.4px] text-white hover:bg-primary-gold/90"
         >
           <span className="whitespace-nowrap">Login</span>

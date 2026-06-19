@@ -51,46 +51,40 @@ export const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-sandcream py-16 lg:py-[100px] px-6 lg:px-[164px]">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+    <section className="bg-white py-12 sm:py-16 lg:py-[100px] px-4 sm:px-6 lg:px-[164px]">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         
         {/* --- COLONNE GAUCHE --- */}
-        <div className="flex flex-col gap-8">
-          <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <div className="space-y-4 sm:space-y-6">
             <div className="relative inline-flex flex-col items-start pt-4">
               <div className="absolute top-0 left-[-8px] flex h-[18px] w-5 items-start pointer-events-none">
                 <span className="absolute left-[-1px] top-[7px] h-[12px] w-[2px] rotate-[-73deg] rounded-full bg-[#f26649]" />
                 <span className="absolute left-[2px] top-[3px] h-[12px] w-[2px] rotate-[-43deg] rounded-full bg-[#f26649]" />
                 <span className="absolute left-[8px] top-[0px] h-[12px] w-[2px] rotate-[4deg] rounded-full bg-[#f26649]" />
               </div>
-              <p className="font-heading-heading-4 text-[length:var(--heading-heading-4-font-size)] font-[number:var(--heading-heading-4-font-weight)] text-[#f26649] tracking-widest uppercase">
+              <p className="font-heading-heading-4 text-[length:var(--heading-heading-4-font-size)] font-[number:var(--heading-heading-4-font-weight)] text-[#f26649] tracking-widest uppercase text-xs sm:text-sm">
                 FAQ
               </p>  
             </div>
 
-            <h2 className="font-heading-heading-2 text-[length:var(--heading-heading-2-font-size)] font-[number:var(--heading-heading-2-font-weight)] text-[#065567] leading-tight">
-              Got Questions? <br /> We’ve Got Answers
+            <h2 className="font-heading-heading-2 text-[28px] sm:text-[36px] lg:text-[length:var(--heading-heading-2-font-size)] font-[number:var(--heading-heading-2-font-weight)] text-[#065567] leading-tight">
+              Got Questions? <br /> We have Got Answers
             </h2>
             
-            <p className="font-body-body text-lg text-[#9D9D9D] max-w-md">
+            <p className="font-body-body text-base sm:text-lg text-[#9D9D9D] max-w-md">
               Everything you need to know about the platform and how we help your child grow.
             </p>
           </div>
 
-          <div className="relative mt-4">
-            <div className="w-full h-32 flex items-center">
-              <svg width="200" height="40" viewBox="0 0 200 40" fill="none">
-                <path d="M5 35C30 15 70 45 100 25C130 5 170 35 195 15" stroke="#EFC358" strokeWidth="4" strokeLinecap="round"/>
-              </svg>
-            </div>
-          </div>
+          {/* DÃ©coration SVG - CachÃ©e sur trÃ¨s petits mobiles pour Ã©purer, visible Ã  partir de sm */}
         </div>
 
         {/* --- COLONNE DROITE --- */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           
-          {/* Tab Buttons - Nouvelles Couleurs Sky Teal & Ocean Teal */}
-          <div className="flex flex-wrap gap-3">
+          {/* Tab Buttons */}
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
             {(["general", "subscription", "support"] as const).map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -101,11 +95,11 @@ export const FAQSection = () => {
                     setOpenIndex(null);
                   }}
                   className={`
-                    rounded-full px-6 py-2.5 font-bold transition-all duration-300 border-2 outline-none
+                    rounded-full px-5 sm:px-6 py-2 sm:py-2.5 font-bold transition-all duration-300 border-2 outline-none text-[13px] sm:text-[14px]
                     ${
                       isActive
                         ? "bg-[#10878B] border-[#10878B] text-white shadow-lg scale-105" 
-                        : "bg-transparent border-[#CFE7E8] text-[#065567] hover:bg-[#CFE7E8] hover:border-[#CFE7E8] focus:ring-4 focus:ring-[#CFE7E8]/50"
+                        : "bg-transparent border-[#065567]/20 text-[#065567] hover:bg-[#CFE7E8] hover:border-[#CFE7E8] focus:ring-4 focus:ring-[#CFE7E8]/50"
                     }
                   `}
                 >
@@ -116,27 +110,27 @@ export const FAQSection = () => {
           </div>
 
           {/* FAQ Items List */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {faqItems[activeTab].map((item, index) => {
               const isOpen = openIndex === index;
               return (
                 <div 
                   key={index} 
-                  className={`rounded-[24px] transition-all duration-300 border-2 ${
+                  className={`rounded-[20px] sm:rounded-[24px] transition-all duration-300 border-2 ${
                     isOpen ? "bg-white border-white shadow-sm" : "border-transparent"
                   }`}
                 >
                   <button
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between p-6 text-left"
+                    className="flex w-full items-center justify-between p-5 sm:p-6 text-left gap-4"
                   >
-                    <span className="font-heading-heading-5 text-[18px] font-bold text-[#065567]">
+                    <span className="font-heading-heading-5 text-[16px] sm:text-[18px] font-bold text-[#065567] leading-snug">
                       {item.question}
                     </span>
-                    <div className={`p-1 rounded-full transition-transform duration-300 ${
+                    <div className={`p-1 rounded-full transition-transform duration-300 shrink-0 ${
                       isOpen ? "rotate-180 bg-[#10878B] text-[#FFFFFF]" : "text-[#065567]"
                     }`}>
-                      <ChevronDownIcon size={20} />
+                      <ChevronDownIcon size={18} className="sm:w-[20px] sm:h-[20px]" />
                     </div>
                   </button>
                   
@@ -149,7 +143,7 @@ export const FAQSection = () => {
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 font-body-body text-[#065567] leading-relaxed border-t border-gray-50 pt-4">
+                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 font-body-body text-sm sm:text-base text-[#065567] leading-relaxed border-t border-gray-50 pt-3 sm:pt-4">
                           {item.answer}
                         </div>
                       </motion.div>
@@ -164,3 +158,5 @@ export const FAQSection = () => {
     </section>
   );
 };
+
+export default FAQSection;

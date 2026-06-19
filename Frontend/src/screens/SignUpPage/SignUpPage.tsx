@@ -1,15 +1,16 @@
+
 import { useState } from "react";
 import { Input } from "../../components/ui/input";
 import { Button } from "../../components/ui/button";
 import { EyeIcon, EyeOffIcon, ArrowRight, Loader2, User, Mail, Lock, Phone, Globe } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import  authService from "../../services/authService";
+import authService from "../../services/authService";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface FormData {
-  nom:         string; // Last name  — backend field name
-  prenom:      string; // First name — backend field name
+  nom:         string;
+  prenom:      string;
   email:       string;
   telephone:   string;
   nationality: string;
@@ -45,14 +46,12 @@ export const SignUpPage = (): JSX.Element => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear the field-level error as the user types
     if (fieldErrors[name as keyof FormData]) {
       setFieldErrors((prev) => ({ ...prev, [name]: undefined }));
     }
     setApiError(null);
   };
 
-  /** Client-side validation. Returns true when all fields pass. */
   const validate = (): boolean => {
     const errors: FieldErrors = {};
 
@@ -80,7 +79,6 @@ export const SignUpPage = (): JSX.Element => {
     setApiError(null);
 
     try {
-      // POST /api/auth/signup → { model, message }
       const { message } = await authService.signUp({
         nom:         formData.nom,
         prenom:      formData.prenom,
@@ -91,14 +89,10 @@ export const SignUpPage = (): JSX.Element => {
       });
 
       setSuccessMsg(message || "Account created successfully!");
-
-      // Give the user a moment to read the message, then redirect
       setTimeout(() => navigate("/signin"), 1800);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Sign up failed. Please try again.";
       setApiError(message);
-
-      // Surface "Email already in use" directly on the email field
       if (message.toLowerCase().includes("email")) {
         setFieldErrors((prev) => ({ ...prev, email: message }));
       }
@@ -107,234 +101,333 @@ export const SignUpPage = (): JSX.Element => {
     }
   };
 
+  // ─── Shared input className ────────────────────────────────────────────────
+  const inputCls = "signup-input h-12 rounded-full border-gray-200 bg-gray-50 pr-5 text-gray-700";
+
   // ─── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="flex min-h-screen w-full bg-white font-body-body">
+    <div className="flex min-h-screen w-full" style={{ fontFamily: "var(--body-body-font-family)" }}>
 
-      {/* Left column — illustration */}
-      <div className="relative hidden w-1/2 lg:block">
-        <img
-          src="/images/signin-illustration.png"
-          alt="Kids Learning Arabic"
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-tealed/15 mix-blend-multiply" />
-      </div>
+      {/* Placeholder style — Noto Sans Arabic 13px regular #4A6E75 @60% */}
+      <style>{`
+        .signup-input::placeholder {
+          font-family: "Noto Sans Arabic", Helvetica;
+          font-size: 13px;
+          font-weight: 400;
+          color: rgba(74, 110, 117, 0.6);
+        }
+      `}</style>
 
-      {/* Right column — form */}
-      <div className="flex w-full flex-col justify-center px-8 py-12 lg:w-1/2 lg:px-[100px]">
-
-        {/* Header */}
-        <div className="mb-8 text-left">
-          <div className="relative mb-2 inline-block">
-            <div className="absolute -left-5 top-0 flex h-5 w-6 pointer-events-none">
-              <span className="absolute left-[0px] top-[8px] h-[10px] w-[2px] rotate-[-70deg] rounded-full bg-secondary-coral" />
-              <span className="absolute left-[4px] top-[3px] h-[10px] w-[2px] rotate-[-40deg] rounded-full bg-secondary-coral" />
-              <span className="absolute left-[10px] top-[0px] h-[10px] w-[2px] rotate-[5deg] rounded-full bg-secondary-coral" />
-            </div>
-            <h4 className="font-nunito text-secondary-coral text-sm font-black uppercase tracking-widest">
-              Join the Adventure
-            </h4>
-          </div>
-          <h1 className="font-nunito text-tealed text-4xl lg:text-5xl font-black leading-tight">
-            Create Your Account
-          </h1>
-          <p className="font-noto-arabic text-slategray mt-3 text-lg">
-            Already have an account?{" "}
-            <Link to="/signin" className="font-bold text-secondary-coral hover:underline">
-              Log in here
-            </Link>
-          </p>
+      {/* ── Left panel — teal gradient ───────────────────────────────────────── */}
+      <div
+        className="relative hidden lg:flex lg:w-1/2 flex-col justify-between px-14 py-12"
+        style={{ background: "linear-gradient(135deg, #10878B 0%, #0a5e61 60%, #073f42 100%)" }}
+      >
+        {/* Decorative circles */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-white/5" />
+          <div className="absolute bottom-10 -right-16 h-96 w-96 rounded-full bg-white/5" />
+          <div className="absolute top-1/2 left-1/3 h-48 w-48 rounded-full bg-white/5" />
         </div>
 
-        {/* Success banner */}
-        {successMsg && (
-          <div className="mb-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
-            {successMsg} Redirecting to sign in…
-          </div>
-        )}
+        {/* Logo */}
+        <div className="relative z-10">
+          <img src="/images/logo_blanc_Qabas.svg" alt="Qabas" className="h-20 w-auto" />
+        </div>
 
-        {/* API-level error banner */}
-        {apiError && !fieldErrors.email && (
-          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
-            {apiError}
-          </div>
-        )}
-
-        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-
-          {/* First Name (prenom) + Last Name (nom) — side by side */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-                First Name
-              </label>
-              <div className="relative">
-                <Input
-                  type="text"
-                  name="prenom"
-                  value={formData.prenom}
-                  onChange={handleChange}
-                  placeholder="First name"
-                  error={Boolean(fieldErrors.prenom)}
-                  disabled={loading}
-                  className="pl-12"
-                />
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-              </div>
-              {fieldErrors.prenom && (
-                <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.prenom}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-                Last Name
-              </label>
-              <div className="relative">
-                <Input
-                  type="text"
-                  name="nom"
-                  value={formData.nom}
-                  onChange={handleChange}
-                  placeholder="Last name"
-                  error={Boolean(fieldErrors.nom)}
-                  disabled={loading}
-                  className="pl-12"
-                />
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-              </div>
-              {fieldErrors.nom && (
-                <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.nom}</p>
-              )}
-            </div>
-          </div>
-
-          {/* Email */}
-          <div className="space-y-2">
-            <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-              Email Address
-            </label>
-            <div className="relative">
-              <Input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="hello@example.com"
-                error={Boolean(fieldErrors.email)}
-                disabled={loading}
-                className="pl-12"
-              />
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-            </div>
-            {fieldErrors.email && (
-              <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.email}</p>
-            )}
-          </div>
-
-          {/* Phone + Nationality — side by side */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-                Phone Number
-              </label>
-              <div className="relative">
-                <Input
-                  type="tel"
-                  name="telephone"
-                  value={formData.telephone}
-                  onChange={handleChange}
-                  placeholder="+216 00 000 000"
-                  error={Boolean(fieldErrors.telephone)}
-                  disabled={loading}
-                  className="pl-12"
-                />
-                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-              </div>
-              {fieldErrors.telephone && (
-                <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.telephone}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-                Nationality
-              </label>
-              <div className="relative">
-                <Input
-                  type="text"
-                  name="nationality"
-                  value={formData.nationality}
-                  onChange={handleChange}
-                  placeholder="e.g. Tunisian"
-                  error={Boolean(fieldErrors.nationality)}
-                  disabled={loading}
-                  className="pl-12"
-                />
-                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-              </div>
-              {fieldErrors.nationality && (
-                <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.nationality}</p>
-              )}
-            </div>
-          </div>
-
-          {/* Password */}
-          <div className="space-y-2">
-            <label className="font-nunito text-xs font-black uppercase tracking-wider text-tealed/60 ml-2">
-              Password
-            </label>
-            <div className="relative">
-              <Input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Create a strong password"
-                error={Boolean(fieldErrors.password)}
-                disabled={loading}
-                className="pl-12 pr-12"
-              />
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-tealed/40 pointer-events-none" />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-tealed"
-                tabIndex={-1}
-              >
-                {showPassword
-                  ? <EyeOffIcon className="h-5 w-5" />
-                  : <EyeIcon    className="h-5 w-5" />
-                }
-              </button>
-            </div>
-            {fieldErrors.password && (
-              <p className="text-xs font-medium text-red-500 ml-1">{fieldErrors.password}</p>
-            )}
-          </div>
-
-          {/* Submit */}
-          <Button
-            type="submit"
-            disabled={loading}
-            className="group h-[60px] w-full rounded-2xl bg-tealed px-6 text-white shadow-xl transition-all hover:bg-tealed/90 hover:shadow-tealed/20 border-none disabled:opacity-60"
+        {/* Hero text */}
+        <div className="relative z-10 mb-16">
+          <h1
+            className="leading-tight text-white"
+            style={{
+              fontFamily: "var(--display-font-family)",
+              fontSize:   "var(--display-font-size)",
+              fontWeight: "var(--display-font-weight)",
+            }}
           >
-            {loading ? (
-              <Loader2 className="mx-auto h-5 w-5 animate-spin" />
-            ) : (
-              <>
-                <span className="font-nunito flex-1 text-center text-lg font-black uppercase tracking-widest">
-                  Start Learning Now
-                </span>
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-secondary-coral">
-                  <ArrowRight className="h-6 w-6 text-white" />
-                </div>
-              </>
-            )}
-          </Button>
-        </form>
+            Join Us!
+          </h1>
 
+          <p
+            className="mt-3 text-white/80"
+            style={{
+              fontFamily: "var(--heading-heading-5-font-family)",
+              fontSize:   "var(--heading-heading-5-font-size)",
+              fontWeight: "var(--heading-heading-5-font-weight)",
+            }}
+          >
+            Start your Islamic learning journey today.
+          </p>
+
+          <p
+            className="mt-4 max-w-sm text-white/60"
+            style={{
+              fontFamily: "var(--body-body-font-family)",
+              fontSize:   "var(--body-body-font-size)",
+              fontWeight: "var(--body-body-font-weight)",
+              lineHeight: "1.7",
+            }}
+          >
+            Create your free account and give your child access to Quran,
+            Arabic, and Islamic education — all in one platform.
+          </p>
+        </div>
+      </div>
+
+      {/* ── Right panel ──────────────────────────────────────────────────────── */}
+      <div className="flex w-full flex-col items-center justify-center bg-gray-50 px-5 py-10 lg:w-1/2">
+
+        {/* Mobile logo */}
+        <div className="mb-8 lg:hidden">
+          <img src="/images/logo_multicolore.svg" alt="Qabas" className="h-14 w-auto" />
+        </div>
+
+        {/* Card */}
+        <div className="w-full max-w-[420px] rounded-3xl bg-white px-8 py-10 shadow-xl shadow-gray-200/80">
+
+          {/* Card header */}
+          <div className="mb-7 text-center">
+            <h2
+              style={{
+                fontFamily: "var(--heading-heading-3-font-family)",
+                fontSize:   "var(--heading-heading-3-font-size)",
+                fontWeight: "var(--heading-heading-3-font-weight)",
+                color:      "#065567",
+              }}
+            >
+              Create Your Account
+            </h2>
+            <p
+              className="mt-2 text-gray-400"
+              style={{
+                fontFamily: "var(--body-body-font-family)",
+                fontSize:   "var(--body-body-font-size)",
+                fontWeight: "var(--body-body-font-weight)",
+              }}
+            >
+              Already have an account?{" "}
+              <Link
+                to="/signin"
+                className="transition-colors hover:underline"
+                style={{
+                  fontFamily: "var(--nav-font-family)",
+                  fontWeight: "var(--nav-font-weight)",
+                  color:      "#10878B",
+                }}
+              >
+                Sign In
+              </Link>
+            </p>
+          </div>
+
+          {/* Success banner */}
+          {successMsg && (
+            <div
+              className="mb-5 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-green-700"
+              style={{ fontFamily: "var(--label-font-family)", fontSize: "var(--label-font-size)", fontWeight: "var(--label-font-weight)" }}
+            >
+              {successMsg} Redirecting to sign in…
+            </div>
+          )}
+
+          {/* API error */}
+          {apiError && !fieldErrors.email && (
+            <div
+              className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-600"
+              style={{ fontFamily: "var(--label-font-family)", fontSize: "var(--label-font-size)", fontWeight: "var(--label-font-weight)" }}
+            >
+              {apiError}
+            </div>
+          )}
+
+          {/* ── Form ─────────────────────────────────────────────────────────── */}
+          <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+
+            {/* First Name + Last Name */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="relative">
+                  <Input
+                    type="text"
+                    name="prenom"
+                    value={formData.prenom}
+                    onChange={handleChange}
+                    placeholder="First name"
+                    error={Boolean(fieldErrors.prenom)}
+                    disabled={loading}
+                    className={`${inputCls} pl-11`}
+                    style={{
+                      fontFamily: "var(--label-font-family)",
+                      fontSize:   "var(--label-font-size)",
+                      fontWeight: "var(--label-font-weight)",
+                    } as React.CSSProperties}
+                  />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+                </div>
+                {fieldErrors.prenom && (
+                  <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.prenom}</p>
+                )}
+              </div>
+
+              <div>
+                <div className="relative">
+                  <Input
+                    type="text"
+                    name="nom"
+                    value={formData.nom}
+                    onChange={handleChange}
+                    placeholder="Last name"
+                    error={Boolean(fieldErrors.nom)}
+                    disabled={loading}
+                    className={`${inputCls} pl-11`}
+                    style={{
+                      fontFamily: "var(--label-font-family)",
+                      fontSize:   "var(--label-font-size)",
+                      fontWeight: "var(--label-font-weight)",
+                    } as React.CSSProperties}
+                  />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+                </div>
+                {fieldErrors.nom && (
+                  <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.nom}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Email */}
+            <div>
+              <div className="relative">
+                <Input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Email address"
+                  error={Boolean(fieldErrors.email)}
+                  disabled={loading}
+                  className={`${inputCls} pl-11`}
+                  style={{
+                    fontFamily: "var(--label-font-family)",
+                    fontSize:   "var(--label-font-size)",
+                    fontWeight: "var(--label-font-weight)",
+                  } as React.CSSProperties}
+                />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+              </div>
+              {fieldErrors.email && (
+                <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.email}</p>
+              )}
+            </div>
+
+            {/* Phone + Nationality */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="relative">
+                  <Input
+                    type="tel"
+                    name="telephone"
+                    value={formData.telephone}
+                    onChange={handleChange}
+                    placeholder="+216 00 000 000"
+                    error={Boolean(fieldErrors.telephone)}
+                    disabled={loading}
+                    className={`${inputCls} pl-11`}
+                    style={{
+                      fontFamily: "var(--label-font-family)",
+                      fontSize:   "var(--label-font-size)",
+                      fontWeight: "var(--label-font-weight)",
+                    } as React.CSSProperties}
+                  />
+                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+                </div>
+                {fieldErrors.telephone && (
+                  <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.telephone}</p>
+                )}
+              </div>
+
+              <div>
+                <div className="relative">
+                  <Input
+                    type="text"
+                    name="nationality"
+                    value={formData.nationality}
+                    onChange={handleChange}
+                    placeholder="Nationality"
+                    error={Boolean(fieldErrors.nationality)}
+                    disabled={loading}
+                    className={`${inputCls} pl-11`}
+                    style={{
+                      fontFamily: "var(--label-font-family)",
+                      fontSize:   "var(--label-font-size)",
+                      fontWeight: "var(--label-font-weight)",
+                    } as React.CSSProperties}
+                  />
+                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+                </div>
+                {fieldErrors.nationality && (
+                  <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.nationality}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <div className="relative">
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Create a strong password"
+                  error={Boolean(fieldErrors.password)}
+                  disabled={loading}
+                  className={`${inputCls} pl-11 pr-12`}
+                  style={{
+                    fontFamily: "var(--label-font-family)",
+                    fontSize:   "var(--label-font-size)",
+                    fontWeight: "var(--label-font-weight)",
+                  } as React.CSSProperties}
+                />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 pointer-events-none" style={{ color: "rgba(74,110,117,0.5)" }} />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#10878B] transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPassword
+                    ? <EyeOffIcon className="h-5 w-5" />
+                    : <EyeIcon    className="h-5 w-5" />}
+                </button>
+              </div>
+              {fieldErrors.password && (
+                <p className="mt-1 ml-3 text-xs font-medium text-red-500">{fieldErrors.password}</p>
+              )}
+            </div>
+
+            {/* Submit */}
+            <Button
+              type="submit"
+              disabled={loading}
+              className="h-12 w-full rounded-full border-none text-white shadow-md transition-all hover:opacity-90 hover:shadow-lg disabled:opacity-60"
+              style={{
+                backgroundColor: "#10878B",
+                fontFamily:      "var(--nav-font-family)",
+                fontSize:        "var(--nav-font-size)",
+                fontWeight:      "var(--nav-font-weight)",
+              }}
+            >
+              {loading ? (
+                <Loader2 className="mx-auto h-5 w-5 animate-spin" />
+              ) : (
+                <>
+                  <span className="flex-1 text-center">Create Account</span>
+                  <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );

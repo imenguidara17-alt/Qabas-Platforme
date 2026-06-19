@@ -1,133 +1,81 @@
-import { Card, CardContent } from "../../../../components/ui/card";
-
-const topRowFeatures = [
-  {
-    label: "Audio Pronunciation",
-    alt: "Micro",
-    src: "images/micro.svg",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Interactive Quizzes",
-    alt: "Quiz",
-    src: "images/quiz.svg",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Live Sessions",
-    alt: "Diffusion en direct",
-    src: "images/diffusion-en-direct.svg",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-10 h-10",
-  },
-  {
-    label: "Gamified Rewards",
-    alt: "Console",
-    src: "images/console.svg",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Progress Tracking",
-    alt: "Performance",
-    src: "images/performance.png",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Audio Pronunciation",
-    alt: "Micro",
-    src: "images/micro.svg",
-    textColor: "text-primry-ocean",
-    iconClassName: "w-8 h-8",
-  },
+const features = [
+  { label: "Audio Pronunciation",  alt: "Micro",              src: "images/micro.svg",                 iconClassName: "w-8 h-8"  },
+  { label: "Interactive Quizzes",  alt: "Quiz",               src: "images/quiz.svg",                  iconClassName: "w-8 h-8"  },
+  { label: "Live Sessions",        alt: "Diffusion en direct", src: "images/diffusion-en-direct.svg",  iconClassName: "w-10 h-10" },
+  { label: "Gamified Rewards",     alt: "Console",            src: "images/console.svg",               iconClassName: "w-8 h-8"  },
+  { label: "Progress Tracking",    alt: "Performance",        src: "images/performance.png",           iconClassName: "w-8 h-8"  },
+  { label: "Structured Lessons",   alt: "Lesson",             src: "images/micro.svg",                 iconClassName: "w-8 h-8"  },
 ];
 
-const bottomRowFeatures = [
-  {
-    label: "Audio Pronunciation",
-    alt: "Micro",
-    src: "images/micro.svg",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Interactive Quizzes",
-    alt: "Quiz",
-    src: "images/quiz.svg",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Live Sessions",
-    alt: "Diffusion en direct",
-    src: "images/diffusion-en-direct.svg",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-10 h-10",
-  },
-  {
-    label: "Gamified Rewards",
-    alt: "Console",
-    src: "images/console.svg",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Progress Tracking",
-    alt: "Performance",
-    src: "images/performance.png",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-8 h-8",
-  },
-  {
-    label: "Audio Pronunciation",
-    alt: "Micro",
-    src: "images/micro.svg",
-    textColor: "text-secondary-coral",
-    iconClassName: "w-8 h-8",
-  },
-];
+/* Duplicate 4× so the loop is wide enough to scroll seamlessly */
+const topItems    = [...features, ...features, ...features, ...features];
+const bottomItems = [...features, ...features, ...features, ...features];
 
 export const ProductFeaturesSection = (): JSX.Element => {
   return (
-    <section className="mt-6 w-full overflow-hidden bg-white">
-      <Card className="border-0 bg-transparent shadow-none rounded-none">
-        <CardContent className="px-0 py-0">
-          <div className="flex min-h-[126px] flex-col justify-center gap-2">
-            {[topRowFeatures, bottomRowFeatures].map((row, rowIndex) => (
-              <div
-                key={`feature-row-${rowIndex}`}
-                className="w-full overflow-hidden"
-              >
-                <div
-                  className={`flex min-w-max items-center gap-[30px] whitespace-nowrap ${rowIndex === 0 ? "pl-0 pt-[26px]" : "-ml-[93px] mr-[93px]"
-                    }`}
-                >
-                  {row.map((feature, featureIndex) => (
-                    <article
-                      key={`feature-${rowIndex}-${featureIndex}`}
-                      className="inline-flex flex-none items-center gap-3"
-                    >
-                      <img
-                        className={`relative shrink-0 object-cover ${feature.iconClassName}`}
-                        alt={feature.alt}
-                        src={feature.src}
-                      />
-                      <p
-                        className={`w-fit text-center font-heading-heading-4 text-[length:var(--heading-heading-4-font-size)] font-[number:var(--heading-heading-4-font-weight)] leading-[var(--heading-heading-4-line-height)] tracking-[var(--heading-heading-4-letter-spacing)] [font-style:var(--heading-heading-4-font-style)] ${feature.textColor}`}
-                      >
-                        {feature.label}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </div>
+    <section className="mt-6 w-full overflow-hidden bg-white py-6">
+      <style>{`
+        @keyframes marquee-left {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-right {
+          0%   { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
+        }
+        .marquee-left {
+          animation: marquee-left 30s linear infinite;
+        }
+        .marquee-right {
+          animation: marquee-right 30s linear infinite;
+        }
+        .marquee-left:hover,
+        .marquee-right:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      <div className="flex flex-col gap-4">
+
+        {/* Row 1 — scrolls left → */}
+        <div className="w-full overflow-hidden">
+          <div className="marquee-left flex w-max items-center gap-8">
+            {topItems.map((f, i) => (
+              <article key={i} className="inline-flex flex-none items-center gap-3">
+                <img
+                  className={`shrink-0 object-contain ${f.iconClassName}`}
+                  alt={f.alt}
+                  src={f.src}
+                />
+                <p className="whitespace-nowrap font-heading-heading-4 text-[length:var(--heading-heading-4-font-size)] font-[number:var(--heading-heading-4-font-weight)] leading-[var(--heading-heading-4-line-height)] tracking-[var(--heading-heading-4-letter-spacing)] [font-style:var(--heading-heading-4-font-style)] text-[#065567]">
+                  {f.label}
+                </p>
+                <span className="mx-2 text-[#CFE7E8] text-xl select-none">✦</span>
+              </article>
             ))}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        {/* Row 2 — scrolls right ← (inverse) */}
+        <div className="w-full overflow-hidden">
+          <div className="marquee-right flex w-max items-center gap-8">
+            {bottomItems.map((f, i) => (
+              <article key={i} className="inline-flex flex-none items-center gap-3">
+                <img
+                  className={`shrink-0 object-contain ${f.iconClassName}`}
+                  alt={f.alt}
+                  src={f.src}
+                />
+                <p className="whitespace-nowrap font-heading-heading-4 text-[length:var(--heading-heading-4-font-size)] font-[number:var(--heading-heading-4-font-weight)] leading-[var(--heading-heading-4-line-height)] tracking-[var(--heading-heading-4-letter-spacing)] [font-style:var(--heading-heading-4-font-style)] text-secondary-coral">
+                  {f.label}
+                </p>
+                <span className="mx-2 text-[#f26649]/30 text-xl select-none">✦</span>
+              </article>
+            ))}
+          </div>
+        </div>
+
+      </div>
     </section>
   );
 };

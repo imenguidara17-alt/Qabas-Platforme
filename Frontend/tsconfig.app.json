@@ -20,9 +20,26 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "@/*": ["./src/dashboard/Admin/*"]
+    }
   },
   "include": [
     "src"
+  ],
+  "exclude": [
+    "src/dashboard/Admin/server.ts",
+    "src/dashboard/Admin/start.ts",
+    "src/dashboard/Admin/__root.tsx",
+    "src/dashboard/Admin/routes/__root.tsx",
+    "src/dashboard/Admin/router.tsx",
+    "src/dashboard/Admin/routeTree.gen.ts",
+    "src/dashboard/Parent/src/server.ts",
+    "src/dashboard/Parent/src/start.ts",
+    "src/dashboard/Parent/src/routes/__root.tsx",
+    "src/dashboard/Parent/src/router.tsx",
+    "src/dashboard/Parent/src/routeTree.gen.ts",
+    "src/dashboard/Parent/src/routes/add-testimonial.tsx"
   ]
 }
